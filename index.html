@@ -141,7 +141,7 @@ document.getElementById("streak").textContent=`連続 ${S.streak}日`;
 const wk=Math.floor((S.stage-1)/7),cur=(S.stage-1)%7+1;const doneToday=S.records.some(r=>r.date===today()&&r.sleep);document.getElementById("stageLabel").textContent=`${AREAS[wk%7]} ステージ${cur} / 7（滞在${S.stage}日目${doneToday?"・今日の記録済み":""}）`;
 const PTS=[[32,94],[38,86],[46,78],[55,70],[63,62],[68,55],[66,49],[59,44],[52,40],[46,37],[42,34],[41,31],[44,28],[48,26]];
 const pos=i=>{const t=i/27*(PTS.length-1),j=Math.min(PTS.length-2,Math.floor(t)),f=t-j;return[PTS[j][0]+(PTS[j+1][0]-PTS[j][0])*f,PTS[j][1]+(PTS[j+1][1]-PTS[j][1])*f]};
-document.getElementById("nodes").innerHTML=Array.from({length:7},(_,i)=>{const n=i+1,[x,y]=pos(i*4.5);const d=52-20*(i/6);const cls=(n<cur||(n===cur&&doneToday))?"done":n===cur?"now":"next";const sz=n===cur?d+18:d;return `<div class="node ${cls}" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${(n<cur||(n===cur&&doneToday))?"★":n}</div>`}).join("");
+document.getElementById("nodes").innerHTML=Array.from({length:7},(_,i)=>{const n=i+1,[x,y]=pos(i*4.5);const d=52-20*(i/6);const cls=n<cur?"done":n===cur?"now":"next";const sz=n===cur?d+18:d;return `<div class="node ${cls}" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${(n<cur||(n===cur&&doneToday))?"★":n}</div>`}).join("");
 document.getElementById("ticketNote").textContent=`お休みチケット 残り${S.tickets}枚 ・ できなかった日も罰はありません`;
 const found=AREAS.filter(a=>CARDS.some(c=>c.area===a&&S.tried[c.id]));
 document.getElementById("bookLead").textContent=`7エリアのうち${found.length}エリアで実験しました。同じ実験を3回試すと「わたしの条件」になります。`;
