@@ -105,7 +105,7 @@ const prev=S.records.find(r=>r.date===today());
 if(prev&&prev.sleep){alert("今日の朝の記録は済んでいます。島はそのまま進んでいます");go("card");return}
 const rec={...(prev||{}),date:today(),sleep:sleepSel,done:doneSel,card:S.todayCard};
 S.records=S.records.filter(r=>r.date!==rec.date);S.records.push(rec);
-if(S.lastDay!==today()){S.streak++;S.stage=Math.min(28,S.stage+1);S.lastDay=today()}
+if(S.lastDay!==today()){S.streak++;S.stage=S.stage+1;S.lastDay=today()}
 if(doneSel==="やった"&&S.todayCard){S.tried[S.todayCard]=(S.tried[S.todayCard]||0)+1}
 if(doneSel==="やらなかった"&&S.tickets>0){S.tickets--}
 save();alert(sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます");go("card");
@@ -136,10 +136,10 @@ return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、
 function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());alert("コピーしました")}
 function render(){
 document.getElementById("streak").textContent=`連続 ${S.streak}日`;
-document.getElementById("stageLabel").textContent=`ステージ${S.stage} / 28`;
+const wk=Math.floor((S.stage-1)/7),cur=(S.stage-1)%7+1;document.getElementById("stageLabel").textContent=`${AREAS[wk%7]} ステージ${cur} / 7（滞在${S.stage}日目）`;
 const PTS=[[32,94],[38,86],[46,78],[55,70],[63,62],[68,55],[66,49],[59,44],[52,40],[46,37],[42,34],[41,31],[44,28],[48,26]];
 const pos=i=>{const t=i/27*(PTS.length-1),j=Math.min(PTS.length-2,Math.floor(t)),f=t-j;return[PTS[j][0]+(PTS[j+1][0]-PTS[j][0])*f,PTS[j][1]+(PTS[j+1][1]-PTS[j][1])*f]};
-document.getElementById("nodes").innerHTML=Array.from({length:28},(_,i)=>{const n=i+1,[x,y]=pos(i);const d=34-16*(i/27);const cls=n<S.stage?"done":n===S.stage?"now":"next";const sz=n===S.stage?d+14:d;return `<div class="node ${cls}" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${n<S.stage?"★":n}</div>`}).join("");
+document.getElementById("nodes").innerHTML=Array.from({length:7},(_,i)=>{const n=i+1,[x,y]=pos(i*4.5);const d=52-20*(i/6);const cls=n<cur?"done":n===cur?"now":"next";const sz=n===cur?d+18:d;return `<div class="node ${cls}" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${n<cur?"★":n}</div>`}).join("");
 document.getElementById("ticketNote").textContent=`お休みチケット 残り${S.tickets}枚 ・ できなかった日も罰はありません`;
 const found=AREAS.filter(a=>CARDS.some(c=>c.area===a&&S.tried[c.id]));
 document.getElementById("bookLead").textContent=`7エリアのうち${found.length}エリアで実験しました。同じ実験を3回試すと「わたしの条件」になります。`;
