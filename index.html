@@ -68,6 +68,7 @@ button{font:inherit;color:inherit}</style><link rel="manifest" href="manifest.we
 <header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div style="display:flex;gap:8px;align-items:center"><button id="soundBtn" onclick="toggleSound()" style="border:none;background:#fff;border-radius:999px;padding:8px 12px;font-size:18px">🔊</button><div class="badge" id="streak">連続 0日</div></div></header>
 <main>
 <section class="screen on" id="s-map">
+<div id="weekAnnounce" style="display:none;background:linear-gradient(135deg,#fff3d6,#ffe3ec);border:3px solid #f5a623;border-radius:18px;padding:16px;margin-bottom:14px;text-align:center"><img src="kaimei.webp" alt="カイメイ" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.2)"><br><b style="font-size:19px;color:#17324a">カイメイ「7日間の滞在記録ができましたよ」</b><p style="margin:8px 0;color:#555">カイメイが手紙を届ける準備をしています。</p><button class="btn" onclick="openLetter()">島からの手紙を受け取る</button><button class="btn sub" onclick="dismissAnnounce()">あとで</button></div>
 <div class="hero"><div class="mapWrap"><img src="map.webp" alt="南の島のマップ"><div id="nodes"></div></div><div class="cap"><b id="stageLabel">ステージ1</b><p id="stageText">桟橋を渡って、島の滞在が始まります。眠れたかどうかではなく、実験した事実で進みます。</p></div></div>
 <button class="btn" onclick="go('morning')">朝の記録をする（30秒）</button>
 <p class="note" id="ticketNote">お休みチケット 残り2枚 ・ できなかった日も罰はありません</p>
@@ -94,6 +95,7 @@ button{font:inherit;color:inherit}</style><link rel="manifest" href="manifest.we
 <button class="btn ghost" onclick="drawCards(true)">別の3枚を見る</button>
 </section>
 <section class="screen" id="s-night">
+<div id="weekAnnounce" style="display:none;background:linear-gradient(135deg,#fff3d6,#ffe3ec);border:3px solid #f5a623;border-radius:18px;padding:16px;margin-bottom:14px;text-align:center"><img src="kaimei.webp" alt="カイメイ" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.2)"><br><b style="font-size:19px;color:#17324a">カイメイ「7日間の滞在記録ができましたよ」</b><p style="margin:8px 0;color:#555">カイメイが手紙を届ける準備をしています。</p><button class="btn" onclick="openLetter()">島からの手紙を受け取る</button><button class="btn sub" onclick="dismissAnnounce()">あとで</button></div>
 <div class="hero"><img src="night.webp" alt="夕日のデッキ" style="aspect-ratio:9/11"><div class="cap"><b>コテージに帰る</b><p>桟橋を渡る前に、頭に残っていることを明日に1行だけ置いてください。書かなくても閉店できます。</p></div></div>
 <p style="height:6px"></p>
 <textarea id="memo" placeholder="明日に置く1行（任意）"></textarea>
@@ -179,7 +181,10 @@ return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、
 }
 function sendLetter(){const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank")}
 function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());alert("コピーしました")}
+function dismissAnnounce(){S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();document.getElementById("weekAnnounce").style.display="none"}
 function render(){
+const cycles=Math.floor(S.records.filter(r=>r.sleep).length/7);
+document.getElementById("weekAnnounce").style.display=(cycles>0&&cycles>(S.announced||0))?"block":"none";
 document.getElementById("streak").textContent=`連続 ${S.streak}日`;
 const wk=Math.floor((S.stage-1)/7),cur=(S.stage-1)%7+1;const doneToday=S.records.some(r=>r.date===today()&&r.sleep);document.getElementById("stageLabel").textContent=`${AREAS[wk%7]} ステージ${cur} / 7（滞在${S.stage}日目${doneToday?"・今日の記録済み":""}）`;
 const PTS=[[32,94],[38,86],[46,78],[55,70],[63,62],[68,55],[66,49],[59,44],[52,40],[46,37],[42,34],[41,31],[44,28],[48,26]];
