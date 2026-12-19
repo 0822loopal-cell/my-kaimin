@@ -39,6 +39,12 @@ nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px
 .node.now{background:linear-gradient(180deg,#ff8a4c,#e4572e);color:#fff;box-shadow:0 0 0 7px rgba(228,87,46,.30),0 6px 16px rgba(16,41,77,.4);animation:pulse 1.6s infinite}
 .node.next{background:rgba(255,255,255,.72);color:#5b7a8c}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(228,87,46,.35),0 6px 16px rgba(16,41,77,.4)}50%{box-shadow:0 0 0 11px rgba(228,87,46,.12),0 6px 16px rgba(16,41,77,.4)}}
+.card{display:flex;gap:14px;align-items:flex-start;position:relative}
+.cardIcon{flex:0 0 58px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
+.cardBody{flex:1;min-width:0}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;margin-left:8px;vertical-align:2px}
+.card .check{position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:#1d7f8c;color:#fff;display:none;align-items:center;justify-content:center;font-weight:900}
+.card.sel .check{display:flex}
 button{font:inherit;color:inherit}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><link rel="apple-touch-icon" href="icon-512.png"></head><body><div id="app">
 <header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div class="badge" id="streak">連続 0日</div></header>
 <main>
@@ -118,9 +124,12 @@ const ids=[...CARDS].sort(()=>Math.random()-.5).slice(0,3).map(c=>c.id);
 S.drawn={date:today(),ids};save();renderCards(ids);
 }
 function renderCards(ids){
-document.getElementById("cardList").innerHTML=ids.map(id=>{const c=CARDS.find(x=>x.id===id);
-return `<button class="card ${cardSel===id?'sel':''}" onclick="cardSel='${id}';renderCards(S.drawn.ids)">
-<span class="area">${c.area}（${c.category}）・${c.timing}</span><b>${c.name}</b><span>${c.action}。${c.note}。</span></button>`}).join("");
+const ICON={"朝日の浜":["🌅","#fde8d7","#e4572e"],"スパ村":["♨️","#fde3e3","#d6455b"],"桟橋":["🌉","#e0f0f5","#1d7f8c"],"森の小道":["🌿","#e2f2df","#3d8b4f"],"夕空の入り江":["🌇","#f3e4f5","#8e5aa8"],"島の食卓":["🍽️","#fdf0d5","#c98a1b"],"水上コテージ":["🛖","#e3e9fb","#4a5fa5"]};
+document.getElementById("cardList").innerHTML=ids.map(id=>{const c=CARDS.find(x=>x.id===id);const ic=ICON[c.area]||["🏝️","#eee","#888"];
+return `<button class="card ${cardSel===id?'sel':''}" style="border-color:${cardSel===id?ic[2]:'#eadfc6'}" onclick="cardSel='${id}';renderCards(S.drawn.ids)">
+<span class="cardIcon" style="background:${ic[1]}">${ic[0]}</span>
+<span class="cardBody"><span class="area" style="color:${ic[2]}">${c.area}（${c.category}）</span><span class="chip" style="background:${ic[2]}">${c.timing}</span><b>${c.name}</b><span>${c.action}。${c.note}。</span></span>
+<span class="check">✓</span></button>`}).join("");
 }
 function saveCard(){if(!cardSel){alert("1枚選んでください");return}S.todayCard=cardSel;save();
 alert("今日の実験を決めました。今夜、桟橋で会いましょう");go("night")}
