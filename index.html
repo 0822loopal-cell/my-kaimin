@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My KAIMIN（仮）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#0d2b3e;color:#17324a}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;background:#fdf8ec;position:relative;padding-bottom:84px}
+header{padding:18px 20px 8px;display:flex;justify-content:space-between;align-items:flex-start}
+h1{margin:0;font-size:28px;letter-spacing:.02em;color:#10294d}h1 small{display:block;font-size:13px;color:#e4572e;margin-top:2px}
+.badge{background:#fff;border:1px solid #eadfc6;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+main{padding:8px 18px 20px}.screen{display:none}.screen.on{display:block}
+.hero{border-radius:24px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(16,41,77,.18)}
+.hero img{width:100%;display:block;aspect-ratio:9/13;object-fit:cover}
+.hero.cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,252,244,.92);border-radius:18px;padding:14px 16px}
+.cap b{font-size:18px}.cap p{margin:4px 0 0;font-size:14px;line-height:1.55}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:800;background:#e4572e;color:#fff;margin-top:16px;cursor:pointer}
+.btn.sub{background:#1d7f8c}.btn.ghost{background:#fff;color:#17324a;border:1px solid #eadfc6}
+h2{font-size:24px;margin:14px 0 6px;color:#10294d}.lead{line-height:1.65;color:#40566b}
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{border:2px solid #eadfc6;background:#fff;border-radius:18px;padding:15px;text-align:left;font-size:16px;font-weight:700;cursor:pointer}
+.choice.sel{border-color:#e4572e;background:#fff3ea}
+.card{border:2px solid #eadfc6;background:#fff;border-radius:20px;padding:16px;margin-top:12px;cursor:pointer;text-align:left;width:100%}
+.card.sel{border-color:#1d7f8c;background:#eef8f7}.card.area{font-size:12px;font-weight:800;color:#1d7f8c}
+.card b{display:block;font-size:18px;margin:4px 0}.card span{font-size:14px;line-height:1.55;color:#40566b}
+.stamp{display:none;margin:18px auto 0;width:150px;height:150px;border:5px solid #e4572e;border-radius:50%;color:#e4572e;font-weight:900;font-size:25px;align-items:center;justify-content:center;transform:rotate(-8deg);text-align:center}
+.stamp.on{display:flex}
+textarea{width:100%;border:2px solid #eadfc6;border-radius:16px;padding:14px;font-size:16px;min-height:76px}
+.areaRow{background:#fff;border:1px solid #eadfc6;border-radius:18px;padding:14px 16px;margin-top:10px}
+.areaRow b{font-size:16px}.areaRow p{margin:4px 0 0;font-size:14px;color:#40566b;line-height:1.55}
+pre{white-space:pre-wrap;background:#fff;border:1px solid #eadfc6;border-radius:18px;padding:16px;line-height:1.7;font-family:inherit;font-size:14px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,252,244,.97);border-top:1px solid #eadfc6;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;font-size:12px;font-weight:700;color:#71808f;padding:6px 0;cursor:pointer}
+nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.note{font-size:12px;color:#71808f;line-height:1.6;margin-top:14px}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><link rel="apple-touch-icon" href="icon-512.png"></head><body><div id="app">
+<header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div class="badge" id="streak">連続 0日</div></header>
+<main>
+<section class="screen on" id="s-map">
+<div class="hero"><img src="map.webp" alt="南の島のマップ"><div class="cap"><b id="stageLabel">ステージ1</b><p id="stageText">桟橋を渡って、島の滞在が始まります。眠れたかどうかではなく、実験した事実で進みます。</p></div></div>
+<button class="btn" onclick="go('morning')">朝の記録をする（30秒）</button>
+<p class="note" id="ticketNote">お休みチケット 残り2枚 ・ できなかった日も罰はありません</p>
+</section>
+<section class="screen" id="s-morning">
+<h2>YOKUNE？</h2><p class="lead">水上コテージの朝です。昨夜はどうでしたか。</p>
+<div class="choices" id="sleepChoices">
+<button class="choice" data-v="よく寝た">よく寝た</button>
+<button class="choice" data-v="ふつう">ふつう</button>
+<button class="choice" data-v="いまいち">いまいち</button>
+</div>
+<h2>昨夜の実験は？</h2>
+<div class="choices" id="doneChoices">
+<button class="choice" data-v="やった">やった</button>
+<button class="choice" data-v="やらなかった">やらなかった</button>
+</div>
+<div class="stamp" id="stamp">YOKUNE！</div>
+<button class="btn" onclick="saveMorning()">発見カードを受け取る</button>
+</section>
+<section class="screen" id="s-card">
+<h2>今日の実験</h2><p class="lead">島での一日を思い出して、3枚から1枚だけ選んでください。</p>
+<div id="cardList"></div>
+<button class="btn sub" onclick="saveCard()">これで決める</button>
+<button class="btn ghost" onclick="drawCards(true)">別の3枚を見る</button>
+</section>
+<section class="screen" id="s-night">
+<div class="hero"><img src="night.webp" alt="夕日のデッキ" style="aspect-ratio:9/11"><div class="cap"><b>コテージに帰る</b><p>桟橋を渡る前に、頭に残っていることを明日に1行だけ置いてください。書かなくても閉店できます。</p></div></div>
+<p style="height:6px"></p>
+<textarea id="memo" placeholder="明日に置く1行（任意）"></textarea>
+<button class="btn" onclick="saveNight()">閉店ガラガラ</button>
+</section>
+<section class="screen" id="s-book">
+<h2>島の発見図鑑</h2><p class="lead" id="bookLead"></p><div id="bookList"></div>
+<h2>7日間の滞在記録</h2><pre id="summary">記録がたまると、ここに滞在記録ができます。</pre>
+<button class="btn sub" onclick="copySummary()">滞在記録をコピーする</button>
+<p class="note">この記録を任意で共有すると、AIが「島からの手紙」として整理して返します。診断や治療の判断ではありません。</p>
+</section>
+</main>
+<nav id="nav"></nav></div>
+<script>
+const CARDS = [{"id": "C01", "area": "朝日の浜", "category": "光", "name": "デッキで朝の光を10分", "action": "起きたら窓のそばか外で、光を浴びながら10分過ごす", "timing": "朝", "note": "一日の始まりを身体に知らせる実験"}, {"id": "C02", "area": "朝日の浜", "category": "光", "name": "カーテンを開けて起きる", "action": "目覚めたらまずカーテンを開け、部屋に光を入れる", "timing": "朝", "note": "光で目覚めを助ける実験"}, {"id": "C03", "area": "朝日の浜", "category": "光", "name": "夕方からは光を落とす", "action": "夕食後は部屋の明かりを少し落とし、間接照明にする", "timing": "夕方〜夜", "note": "夜の光の強さを変える実験"}, {"id": "C04", "area": "朝日の浜", "category": "光", "name": "寝る前30分は画面を暗く", "action": "スマホの明るさを下げ、画面を遠ざける", "timing": "夜", "note": "目に入る光を減らす実験"}, {"id": "C05", "area": "スパ村", "category": "温度・入浴", "name": "スパ村のつもりで入浴", "action": "寝る90分前に、ぬるめのお湯にゆっくりつかる", "timing": "夜", "note": "体温の変化を試す実験"}, {"id": "C06", "area": "スパ村", "category": "温度・入浴", "name": "足湯で温まる", "action": "洗面器にお湯を張り、10分だけ足を温める", "timing": "夜", "note": "入浴できない日の代替実験"}, {"id": "C07", "area": "スパ村", "category": "温度・入浴", "name": "首と肩を温める", "action": "温めたタオルや温熱用品で首・肩を心地よく温める", "timing": "夜", "note": "力みをゆるめる実験"}, {"id": "C08", "area": "スパ村", "category": "温度・入浴", "name": "寝室を少し涼しく", "action": "寝る前に部屋を換気し、布団の中だけ温かくする", "timing": "夜", "note": "温度の差を試す実験"}, {"id": "C09", "area": "桟橋", "category": "境目", "name": "桟橋を渡るつもりで画面を閉じる", "action": "夕食後は仕事の画面を開かないと決める", "timing": "夕食後", "note": "仕事と夜の境目を作る実験"}, {"id": "C10", "area": "桟橋", "category": "境目", "name": "明日に1行置く", "action": "頭に残ることを1行だけ書いて、明日へ置く", "timing": "夜", "note": "頭の中の一日を終わらせる実験"}, {"id": "C11", "area": "桟橋", "category": "境目", "name": "帰宅の儀式を1つ", "action": "着替え・手洗い・お茶など、帰宅の合図を1つ決めて行う", "timing": "夕方", "note": "役割の切り替えの合図の実験"}, {"id": "C12", "area": "桟橋", "category": "境目", "name": "明日の服を置く", "action": "明日の服と持ち物を先に置き、段取りを頭から出す", "timing": "夜", "note": "明日の心配を先に片づける実験"}, {"id": "C13", "area": "森の小道", "category": "運動", "name": "森の小道を10分歩く", "action": "昼間に10分だけ歩く。速さは気持ちよい範囲で", "timing": "昼", "note": "日中の活動量を試す実験"}, {"id": "C14", "area": "森の小道", "category": "運動", "name": "夕方の散歩", "action": "夕食前後に15分歩き、夕空を見る", "timing": "夕方", "note": "運動する時間帯を試す実験"}, {"id": "C15", "area": "森の小道", "category": "運動", "name": "階段を1回使う", "action": "エレベーターの代わりに階段を1回だけ使う", "timing": "昼", "note": "小さな運動を積む実験"}, {"id": "C16", "area": "森の小道", "category": "運動", "name": "寝る前のゆるい伸び", "action": "布団の上で肩・背中・脚をゆっくり伸ばす", "timing": "夜", "note": "力みをほどく実験"}, {"id": "C17", "area": "夕空の入り江", "category": "心の整理", "name": "今日よかったことを1つ", "action": "今日の小さなよかったことを1つ思い出す", "timing": "夜", "note": "気分の向きを変える実験"}, {"id": "C18", "area": "夕空の入り江", "category": "心の整理", "name": "心配ごとの置き場所", "action": "心配ごとを紙に書き、封筒や箱に入れて閉じる", "timing": "夜", "note": "考えを外に出す実験"}, {"id": "C19", "area": "夕空の入り江", "category": "心の整理", "name": "夕空を眺める5分", "action": "窓から空を5分眺め、何もしない時間を作る", "timing": "夕方", "note": "何もしない時間の実験"}, {"id": "C20", "area": "夕空の入り江", "category": "心の整理", "name": "ゆっくり吐く呼吸", "action": "吐く息を長めに、5回だけゆっくり呼吸する", "timing": "夜", "note": "呼吸で切り替える実験"}, {"id": "C21", "area": "島の食卓", "category": "食事", "name": "朝食の時刻をそろえる", "action": "起きてから1時間以内に朝食をとる", "timing": "朝", "note": "食事の時刻を試す実験"}, {"id": "C22", "area": "島の食卓", "category": "食事", "name": "夕食は寝る3時間前まで", "action": "夕食を早めに終え、寝る前は軽くする", "timing": "夕方", "note": "食事と就寝の間隔の実験"}, {"id": "C23", "area": "島の食卓", "category": "食事", "name": "午後のカフェインを控える", "action": "午後はコーヒー・お茶を控え、水や麦茶にする", "timing": "午後", "note": "カフェインの時刻を試す実験"}, {"id": "C24", "area": "島の食卓", "category": "食事", "name": "温かい飲み物で閉店", "action": "寝る前に温かい飲み物を1杯、ゆっくり飲む", "timing": "夜", "note": "夜の合図を作る実験"}, {"id": "C25", "area": "水上コテージ", "category": "寝室", "name": "コテージを暗くする", "action": "寝室の明かりを落とし、真っ暗に近づける", "timing": "夜", "note": "暗さの程度を試す実験"}, {"id": "C26", "area": "水上コテージ", "category": "寝室", "name": "スマホは桟橋の向こうへ", "action": "スマホを寝室の外か、枕から離れた場所に置く", "timing": "夜", "note": "画面との距離の実験"}, {"id": "C27", "area": "水上コテージ", "category": "寝室", "name": "布団に入る時刻をそろえる", "action": "いつもより30分早く、同じ時刻に布団へ入る", "timing": "夜", "note": "就寝時刻のそろえ方の実験"}, {"id": "C28", "area": "水上コテージ", "category": "寝室", "name": "短い昼寝は15分まで", "action": "昼寝するなら15分で切り上げ、夕方以降は避ける", "timing": "昼", "note": "昼寝の長さを試す実験"}];
+const AREAS = ["朝日の浜","スパ村","桟橋","森の小道","夕空の入り江","島の食卓","水上コテージ"];
+const today = () => {const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const weekKey = () => {const d=new Date();const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+let S = JSON.parse(localStorage.getItem("mykaimin") || "null") || {stage:1,streak:0,tickets:2,records:[],tried:{},todayCard:null,drawn:null,lastDay:null,ticketWeek:null};
+if(S.ticketWeek!==weekKey()){if(S.ticketWeek)S.tickets=Math.max(S.tickets,2);S.ticketWeek=weekKey()}
+let sleepSel=null, doneSel=null, cardSel=null;
+function save(){localStorage.setItem("mykaimin",JSON.stringify(S));render()}
+function go(id){document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("on",e.id==="s-"+id));
+document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));window.scrollTo(0,0)}
+const NAV=[["map","🗺️","マップ"],["morning","🌅","朝"],["card","🃏","実験"],["night","🌙","夜"],["book","📖","図鑑"]];
+document.getElementById("nav").innerHTML=NAV.map(n=>`<button data-id="${n[0]}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}</button>`).join("");
+function pick(el){el.parentElement.querySelectorAll(".choice").forEach(c=>c.classList.remove("sel"));el.classList.add("sel")}
+document.querySelectorAll("#sleepChoices.choice").forEach(b=>b.onclick=()=>{sleepSel=b.dataset.v;pick(b);
+document.getElementById("stamp").classList.toggle("on",sleepSel==="よく寝た")});
+document.querySelectorAll("#doneChoices.choice").forEach(b=>b.onclick=()=>{doneSel=b.dataset.v;pick(b)});
+function saveMorning(){
+if(!sleepSel||!doneSel){alert("2つ選んでください");return}
+const prev=S.records.find(r=>r.date===today());
+if(prev&&prev.sleep){alert("今日の朝の記録は済んでいます。島はそのまま進んでいます");go("card");return}
+const rec={...(prev||{}),date:today(),sleep:sleepSel,done:doneSel,card:S.todayCard};
+S.records=S.records.filter(r=>r.date!==rec.date);S.records.push(rec);
+if(S.lastDay!==today()){S.streak++;S.stage=Math.min(28,S.stage+1);S.lastDay=today()}
+if(doneSel==="やった"&&S.todayCard){S.tried[S.todayCard]=(S.tried[S.todayCard]||0)+1}
+if(doneSel==="やらなかった"&&S.tickets>0){S.tickets--}
+save();alert(sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます");go("card");
+}
+function drawCards(force){
+if(!force&&S.drawn&&S.drawn.date===today()){renderCards(S.drawn.ids);return}
+const ids=[...CARDS].sort(()=>Math.random()-.5).slice(0,3).map(c=>c.id);
+S.drawn={date:today(),ids};save();renderCards(ids);
+}
+function renderCards(ids){
+document.getElementById("cardList").innerHTML=ids.map(id=>{const c=CARDS.find(x=>x.id===id);
+return `<button class="card ${cardSel===id?'sel':''}" onclick="cardSel='${id}';renderCards(S.drawn.ids)">
+<span class="area">${c.area}（${c.category}）・${c.timing}</span><b>${c.name}</b><span>${c.action}。${c.note}。</span></button>`}).join("");
+}
+function saveCard(){if(!cardSel){alert("1枚選んでください");return}S.todayCard=cardSel;save();
+alert("今日の実験を決めました。今夜、桟橋で会いましょう");go("night")}
+function saveNight(){const m=document.getElementById("memo").value.trim();
+const rec=S.records.find(r=>r.date===today())||{date:today()};rec.memo=m;rec.closed=true;
+S.records=S.records.filter(r=>r.date!==today());S.records.push(rec);save();
+alert("閉店ガラガラ。おつかれさまでした");go("map")}
+function summaryText(){
+const r=S.records.slice(-7);if(!r.length)return "記録がたまると、ここに滞在記録ができます。";
+const lines=r.map(x=>{const c=CARDS.find(k=>k.id===x.card);
+return `${x.date} 眠り:${x.sleep||"-"} 実験:${c?c.name:"-"} ${x.done||""}${x.memo?" メモ:"+x.memo:""}`});
+const confirmed=Object.entries(S.tried).filter(([k,v])=>v>=3).map(([k])=>CARDS.find(c=>c.id===k).name);
+return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、")||"まだ探索中");
+}
+function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());alert("コピーしました")}
+function render(){
+document.getElementById("streak").textContent=`連続 ${S.streak}日`;
+document.getElementById("stageLabel").textContent=`ステージ${S.stage} / 28`;
+document.getElementById("ticketNote").textContent=`お休みチケット 残り${S.tickets}枚 ・ できなかった日も罰はありません`;
+const found=AREAS.filter(a=>CARDS.some(c=>c.area===a&&S.tried[c.id]));
+document.getElementById("bookLead").textContent=`7エリアのうち${found.length}エリアで実験しました。同じ実験を3回試すと「わたしの条件」になります。`;
+document.getElementById("bookList").innerHTML=AREAS.map(a=>{
+const cs=CARDS.filter(c=>c.area===a&&S.tried[c.id]);
+const txt=cs.length?cs.map(c=>`${c.name}（${S.tried[c.id]}回${S.tried[c.id]>=3?"・わたしの条件":""}）`).join("、"):"まだ未発見";
+return `<div class="areaRow"><b>${a}</b><p>${txt}</p></div>`}).join("");
+document.getElementById("summary").textContent=summaryText();
+}
+render();drawCards(false);go("map");
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script></body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "My KAIMIN",
+  "short_name": "My KAIMIN",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fdf8ec",
+  "theme_color": "#0e7c86",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
