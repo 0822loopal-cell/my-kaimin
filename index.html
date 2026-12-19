@@ -33,11 +33,17 @@ nav button{border:0;background:none;font-size:12px;font-weight:700;color:#71808f
 nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 .note{font-size:12px;color:#71808f;line-height:1.6;margin-top:14px}
 #marker{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#e4572e;border:4px solid #fff;box-shadow:0 0 0 6px rgba(228,87,46,.35),0 6px 16px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;z-index:2;transition:left .6s,top .6s}
+.mapWrap{position:relative}
+.node{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid rgba(255,255,255,.95);box-shadow:0 3px 8px rgba(16,41,77,.35);z-index:2}
+.node.done{background:linear-gradient(180deg,#ffd95e,#f5a623);color:#fff}
+.node.now{background:linear-gradient(180deg,#ff8a4c,#e4572e);color:#fff;box-shadow:0 0 0 7px rgba(228,87,46,.30),0 6px 16px rgba(16,41,77,.4);animation:pulse 1.6s infinite}
+.node.next{background:rgba(255,255,255,.72);color:#5b7a8c}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(228,87,46,.35),0 6px 16px rgba(16,41,77,.4)}50%{box-shadow:0 0 0 11px rgba(228,87,46,.12),0 6px 16px rgba(16,41,77,.4)}}
 button{font:inherit;color:inherit}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><link rel="apple-touch-icon" href="icon-512.png"></head><body><div id="app">
 <header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div class="badge" id="streak">連続 0日</div></header>
 <main>
 <section class="screen on" id="s-map">
-<div class="hero"><img src="map.webp" alt="南の島のマップ"><div id="marker">👣</div><div class="cap"><b id="stageLabel">ステージ1</b><p id="stageText">桟橋を渡って、島の滞在が始まります。眠れたかどうかではなく、実験した事実で進みます。</p></div></div>
+<div class="hero"><div class="mapWrap"><img src="map.webp" alt="南の島のマップ"><div id="nodes"></div></div><div class="cap"><b id="stageLabel">ステージ1</b><p id="stageText">桟橋を渡って、島の滞在が始まります。眠れたかどうかではなく、実験した事実で進みます。</p></div></div>
 <button class="btn" onclick="go('morning')">朝の記録をする（30秒）</button>
 <p class="note" id="ticketNote">お休みチケット 残り2枚 ・ できなかった日も罰はありません</p>
 </section>
@@ -131,10 +137,9 @@ function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summar
 function render(){
 document.getElementById("streak").textContent=`連続 ${S.streak}日`;
 document.getElementById("stageLabel").textContent=`ステージ${S.stage} / 28`;
-const PTS=[[31,68],[43,60],[57,51],[62,43],[54,35],[44,30],[39,24],[42,20],[50,16],[60,14]];
-const t=Math.min(1,(S.stage-1)/27)*(PTS.length-1),i=Math.min(PTS.length-2,Math.floor(t)),f=t-i;
-const mx=PTS[i][0]+(PTS[i+1][0]-PTS[i][0])*f,my=PTS[i][1]+(PTS[i+1][1]-PTS[i][1])*f;
-const mk=document.getElementById("marker");if(mk){mk.style.left=mx+"%";mk.style.top=my+"%"}
+const PTS=[[32,94],[38,86],[46,78],[55,70],[63,62],[68,55],[66,49],[59,44],[52,40],[46,37],[42,34],[41,31],[44,28],[48,26]];
+const pos=i=>{const t=i/27*(PTS.length-1),j=Math.min(PTS.length-2,Math.floor(t)),f=t-j;return[PTS[j][0]+(PTS[j+1][0]-PTS[j][0])*f,PTS[j][1]+(PTS[j+1][1]-PTS[j][1])*f]};
+document.getElementById("nodes").innerHTML=Array.from({length:28},(_,i)=>{const n=i+1,[x,y]=pos(i);const d=34-16*(i/27);const cls=n<S.stage?"done":n===S.stage?"now":"next";const sz=n===S.stage?d+14:d;return `<div class="node ${cls}" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${n<S.stage?"★":n}</div>`}).join("");
 document.getElementById("ticketNote").textContent=`お休みチケット 残り${S.tickets}枚 ・ できなかった日も罰はありません`;
 const found=AREAS.filter(a=>CARDS.some(c=>c.area===a&&S.tried[c.id]));
 document.getElementById("bookLead").textContent=`7エリアのうち${found.length}エリアで実験しました。同じ実験を3回試すと「わたしの条件」になります。`;
