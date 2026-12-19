@@ -11,7 +11,7 @@ h1{margin:0;font-size:28px;letter-spacing:.02em;color:#10294d}h1 small{display:b
 main{padding:8px 18px 20px}.screen{display:none}.screen.on{display:block}
 .hero{border-radius:24px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(16,41,77,.18)}
 .hero img{width:100%;display:block;aspect-ratio:9/13;object-fit:cover}
-.hero .cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,252,244,.92);border-radius:18px;padding:14px 16px}
+.hero .cap{position:static;background:#fffaf0;padding:14px 16px}
 .cap b{font-size:18px}.cap p{margin:4px 0 0;font-size:14px;line-height:1.55}
 .btn{display:block;width:100%;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:800;background:#e4572e;color:#fff;margin-top:16px;cursor:pointer}
 .btn.sub{background:#1d7f8c}.btn.ghost{background:#fff;color:#17324a;border:1px solid #eadfc6}
@@ -131,7 +131,7 @@ function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summar
 function render(){
 document.getElementById("streak").textContent=`連続 ${S.streak}日`;
 document.getElementById("stageLabel").textContent=`ステージ${S.stage} / 28`;
-const PTS=[[31,80],[43,70],[57,60],[62,50],[54,41],[44,35],[39,28],[42,23],[50,19],[60,17]];
+const PTS=[[31,68],[43,60],[57,51],[62,43],[54,35],[44,30],[39,24],[42,20],[50,16],[60,14]];
 const t=Math.min(1,(S.stage-1)/27)*(PTS.length-1),i=Math.min(PTS.length-2,Math.floor(t)),f=t-i;
 const mx=PTS[i][0]+(PTS[i+1][0]-PTS[i][0])*f,my=PTS[i][1]+(PTS[i+1][1]-PTS[i][1])*f;
 const mk=document.getElementById("marker");if(mk){mk.style.left=mx+"%";mk.style.top=my+"%"}
