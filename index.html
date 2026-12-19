@@ -95,6 +95,7 @@ button{font:inherit;color:inherit}</style><link rel="manifest" href="manifest.we
 <section class="screen" id="s-book">
 <h2>島の発見図鑑</h2><p class="lead" id="bookLead"></p><div id="bookList"></div>
 <h2>7日間の滞在記録</h2><pre id="summary">記録がたまると、ここに滞在記録ができます。</pre>
+<button class="btn" onclick="sendLetter()">島からの手紙を受け取る</button>
 <button class="btn sub" onclick="copySummary()">滞在記録をコピーする</button>
 <p class="note">この記録を任意で共有すると、AIが「島からの手紙」として整理して返します。診断や治療の判断ではありません。</p>
 </section>
@@ -157,6 +158,7 @@ return `${x.date} 眠り:${x.sleep||"-"} 実験:${c?c.name:"-"} ${x.done||""}${x
 const confirmed=Object.entries(S.tried).filter(([k,v])=>v>=3).map(([k])=>CARDS.find(c=>c.id===k).name);
 return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、")||"まだ探索中");
 }
+function sendLetter(){const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank")}
 function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());alert("コピーしました")}
 function render(){
 document.getElementById("streak").textContent=`連続 ${S.streak}日`;
