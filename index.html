@@ -32,7 +32,7 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,
 nav button{border:0;background:none;font-size:12px;font-weight:700;color:#71808f;padding:6px 0;cursor:pointer}
 nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 .note{font-size:12px;color:#71808f;line-height:1.6;margin-top:14px}
-</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><link rel="apple-touch-icon" href="icon-512.png"></head><body><div id="app">
+button{font:inherit;color:inherit}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><link rel="apple-touch-icon" href="icon-512.png"></head><body><div id="app">
 <header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div class="badge" id="streak">連続 0日</div></header>
 <main>
 <section class="screen on" id="s-map">
@@ -89,9 +89,9 @@ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.da
 const NAV=[["map","🗺️","マップ"],["morning","🌅","朝"],["card","🃏","実験"],["night","🌙","夜"],["book","📖","図鑑"]];
 document.getElementById("nav").innerHTML=NAV.map(n=>`<button data-id="${n[0]}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}</button>`).join("");
 function pick(el){el.parentElement.querySelectorAll(".choice").forEach(c=>c.classList.remove("sel"));el.classList.add("sel")}
-document.querySelectorAll("#sleepChoices.choice").forEach(b=>b.onclick=()=>{sleepSel=b.dataset.v;pick(b);
+document.querySelectorAll("#sleepChoices .choice").forEach(b=>b.onclick=()=>{sleepSel=b.dataset.v;pick(b);
 document.getElementById("stamp").classList.toggle("on",sleepSel==="よく寝た")});
-document.querySelectorAll("#doneChoices.choice").forEach(b=>b.onclick=()=>{doneSel=b.dataset.v;pick(b)});
+document.querySelectorAll("#doneChoices .choice").forEach(b=>b.onclick=()=>{doneSel=b.dataset.v;pick(b)});
 function saveMorning(){
 if(!sleepSel||!doneSel){alert("2つ選んでください");return}
 const prev=S.records.find(r=>r.date===today());
