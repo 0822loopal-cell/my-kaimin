@@ -65,7 +65,7 @@ nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px
 .bigCard .chip{margin:12px 0 8px}
 .bigCard p{margin:6px 0;line-height:1.7;color:#444}
 button{font:inherit;color:inherit}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7c86"><link rel="apple-touch-icon" href="icon-512.png"></head><body><div id="app">
-<header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div class="badge" id="streak">連続 0日</div></header>
+<header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div style="display:flex;gap:8px;align-items:center"><button id="soundBtn" onclick="toggleSound()" style="border:none;background:#fff;border-radius:999px;padding:8px 12px;font-size:18px">🔊</button><div class="badge" id="streak">連続 0日</div></div></header>
 <main>
 <section class="screen on" id="s-map">
 <div class="hero"><div class="mapWrap"><img src="map.webp" alt="南の島のマップ"><div id="nodes"></div></div><div class="cap"><b id="stageLabel">ステージ1</b><p id="stageText">桟橋を渡って、島の滞在が始まります。眠れたかどうかではなく、実験した事実で進みます。</p></div></div>
@@ -156,6 +156,14 @@ function openCard(id){const c=CARDS.find(x=>x.id===id);const a=ART[id];const ic=
 const posX=a[3]>1?(a[1]/(a[3]-1)*100):0,posY=a[4]>1?(a[2]/(a[4]-1)*100):0;
 document.getElementById("bigCard").innerHTML=`<h3>${c.name} <span style="color:#f5a623;float:right">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</span></h3><div class="bigArt" style="background-image:url(art${a[0]}.webp);background-size:${a[3]*100}% ${a[4]*100}%;background-position:${posX}% ${posY}%"></div><span class="chip" style="background:${ic[2]};margin-left:0">${c.area}・${c.timing}</span><p>${c.action}。</p><p style="color:#8a6d2f;font-weight:800">My KAIMIN</p>`;
 document.getElementById("cardModal").classList.add("open")}
+function toggleSound(){S.sound=S.sound===false?true:false;save();document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()}
+function jingle(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const night=new Date().getHours()>=17;
+const notes=night?[523.25,659.25,783.99]:[659.25,783.99,1046.5];
+notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;
+const t=ctx.currentTime+i*(night?0.35:0.18);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(night?0.06:0.09,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+1.1);
+o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.2)})}catch(e){}}
+let jingled=false;document.addEventListener("pointerdown",()=>{if(jingled)return;jingled=true;
+document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
 function saveCard(){if(!cardSel){alert("1枚選んでください");return}S.todayCard=cardSel;save();
 alert("今日の実験を決めました。今夜、桟橋で会いましょう");go("night")}
 function saveNight(){const m=document.getElementById("memo").value.trim();
