@@ -52,6 +52,7 @@ nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px
 .tc .st{font-size:11px;color:#f5a623;letter-spacing:1px;margin-top:2px}
 .tc.locked{background:#efece4;color:#a8a294}
 .tc.locked .nm{color:#a8a294}
+.tc.silver{border-width:3px;border-color:#b8c4cc;background:linear-gradient(160deg,#f4f7f9,#e3ebef)!important;box-shadow:0 0 0 2px #d7e0e6,0 4px 10px rgba(120,140,155,.25)}
 .tc.gold{border-color:#f5a623;box-shadow:0 0 0 3px rgba(245,166,35,.35)}
 .areaHead{font-weight:900;margin:16px 0 4px;font-size:16px}
 .cardIcon svg{width:62px;height:62px}
@@ -199,11 +200,11 @@ const pos=i=>{const t=i/27*(PTS.length-1),j=Math.min(PTS.length-2,Math.floor(t))
 document.getElementById("nodes").innerHTML=Array.from({length:7},(_,i)=>{const n=i+1,[x,y]=pos(i*4.5);const d=52-20*(i/6);const cls=n<cur?"done":n===cur?"now":"next";const sz=n===cur?d+18:d;return `<div class="node ${cls}" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${(n<cur||(n===cur&&doneToday))?"★":n}</div>`}).join("");
 document.getElementById("ticketNote").textContent=`お休みチケット 残り${S.tickets}枚 ・ できなかった日も罰はありません`;
 const got=CARDS.filter(c=>S.tried[c.id]).length;
-document.getElementById("bookLead").textContent=`ゲット ${got} / 28枚。同じ実験を3回試すと金色の「わたしの条件」になります。`;
+document.getElementById("bookLead").textContent=`ゲット ${got} / 28枚。2回試すと銀色、3回で金色の「わたしの条件」になります。`;
 document.getElementById("bookList").innerHTML=AREAS.map(a=>{const ic=ICON[a];
 const cards=CARDS.filter(c=>c.area===a).map(c=>{const n=S.tried[c.id]||0;
 if(!n)return `<div class="tc locked"><div class="ic">❔</div><div class="nm">？？？</div><div class="st">☆☆☆</div></div>`;
-return `<div class="tc ${n>=3?'gold':''}" onclick="openCard('${c.id}')" style="background:${ic[1]};border-color:${n>=3?'#f5a623':ic[2]}"><div class="ic">${ic[0]}</div><div class="nm">${c.name}</div><div class="st">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</div></div>`}).join("");
+return `<div class="tc ${n>=3?'gold':n===2?'silver':''}" onclick="openCard('${c.id}')" style="background:${ic[1]};border-color:${n>=3?'#f5a623':n===2?'#b8c4cc':ic[2]}"><div class="ic">${ic[0]}</div><div class="nm">${c.name}</div><div class="st">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</div></div>`}).join("");
 return `<div class="areaHead" style="color:${ic[2]}">${ic[0]} ${a}</div><div class="tcGrid">${cards}</div>`}).join("");
 document.getElementById("summary").textContent=summaryText();
 }
