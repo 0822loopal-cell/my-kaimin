@@ -97,10 +97,10 @@ button{font:inherit;color:inherit}</style><link rel="manifest" href="manifest.we
 </section>
 <section class="screen" id="s-night">
 <div id="weekAnnounce" style="display:none;background:linear-gradient(135deg,#fff3d6,#ffe3ec);border:3px solid #f5a623;border-radius:18px;padding:16px;margin-bottom:14px;text-align:center"><img src="kaimei.webp" alt="カイメイ" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.2)"><br><b style="font-size:19px;color:#17324a">カイメイ「7日間の滞在記録ができましたよ」</b><p style="margin:8px 0;color:#555">カイメイが手紙を届ける準備をしています。</p><button class="btn" onclick="sendLetter()">島からの手紙を受け取る</button><button class="btn sub" onclick="dismissAnnounce()">あとで</button></div>
-<div class="hero"><img src="night.webp" alt="夕日のデッキ" style="aspect-ratio:9/11"><div class="cap"><b>コテージに帰る</b><p>桟橋を渡る前に、頭に残っていることを明日に1行だけ置いてください。書かなくても閉店できます。</p></div></div>
+<div class="hero"><img src="night.webp" alt="夕日のデッキ" style="aspect-ratio:9/11"><div class="cap"><b>コテージに帰る</b><p>桟橋を渡る前に、頭に残っていることを明日に1行だけ置いてください。書かなくても帰れます。</p></div></div>
 <p style="height:6px"></p>
 <textarea id="memo" placeholder="明日に置く1行（任意）"></textarea>
-<button class="btn" onclick="saveNight()">閉店ガラガラ</button>
+<button class="btn" onclick="saveNight()">コテージに帰る</button>
 </section>
 <section class="screen" id="s-book">
 <h2>島の発見図鑑</h2><p class="lead" id="bookLead"></p><div id="bookList"></div>
@@ -172,7 +172,7 @@ alert("今日の実験を決めました。次の操作は夜です。今夜、�
 function saveNight(){const m=document.getElementById("memo").value.trim();
 const rec=S.records.find(r=>r.date===today())||{date:today()};rec.memo=m;rec.closed=true;
 S.records=S.records.filter(r=>r.date!==today());S.records.push(rec);save();
-alert("閉店ガラガラ。おつかれさまでした");go("map")}
+alert("コテージに帰りました。おつかれさまでした");go("map")}
 function summaryText(){
 const r=S.records.slice(-7);if(!r.length)return "記録がたまると、ここに滞在記録ができます。";
 const lines=r.map(x=>{const c=CARDS.find(k=>k.id===x.card);
