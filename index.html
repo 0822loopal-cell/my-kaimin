@@ -182,7 +182,14 @@ return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、
 function sendLetter(){const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank")}
 function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());alert("コピーしました")}
 function dismissAnnounce(){S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();document.getElementById("weekAnnounce").style.display="none"}
-function render(){
+function restoreToday(){const rec=S.records.find(r=>r.date===today());
+if(rec&&rec.sleep){sleepSel=rec.sleep;doneSel=rec.done;
+document.querySelectorAll("#sleepChoices .choice").forEach(b=>b.classList.toggle("sel",b.dataset.v===sleepSel));
+document.querySelectorAll("#doneChoices .choice").forEach(b=>b.classList.toggle("sel",b.dataset.v===doneSel));
+document.getElementById("stamp").classList.toggle("on",sleepSel==="よく寝た")}
+if(S.todayCard)cardSel=S.todayCard;
+if(rec&&rec.memo)document.getElementById("memo").value=rec.memo}
+function render(){restoreToday();
 const cycles=Math.floor(S.records.filter(r=>r.sleep).length/7);
 document.getElementById("weekAnnounce").style.display=(cycles>0&&cycles>(S.announced||0))?"block":"none";
 document.getElementById("streak").textContent=`連続 ${S.streak}日`;
