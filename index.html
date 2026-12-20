@@ -160,12 +160,12 @@ const posX=a[3]>1?(a[1]/(a[3]-1)*100):0,posY=a[4]>1?(a[2]/(a[4]-1)*100):0;
 document.getElementById("bigCard").innerHTML=`<h3>${c.name} <span style="color:#f5a623;float:right">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</span></h3><div class="bigArt" style="background-image:url(art${a[0]}.webp);background-size:${a[3]*100}% ${a[4]*100}%;background-position:${posX}% ${posY}%"></div><span class="chip" style="background:${ic[2]};margin-left:0">${c.area}・${c.timing}</span><p>${c.action}。</p><p style="color:#8a6d2f;font-weight:800">My KAIMIN</p>`;
 document.getElementById("cardModal").classList.add("open")}
 function toggleSound(){S.sound=S.sound===false?true:false;save();document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()}
-function jingle(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const night=new Date().getHours()>=17;
+function jingle(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();const night=new Date().getHours()>=17;
 const notes=night?[523.25,659.25,783.99]:[659.25,783.99,1046.5];
 notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;
 const t=ctx.currentTime+i*(night?0.35:0.18);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(night?0.06:0.09,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+1.1);
 o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.2)})}catch(e){}}
-let jingled=false;document.addEventListener("pointerdown",()=>{if(jingled)return;jingled=true;
+let jingled=false;document.addEventListener("click",()=>{if(jingled)return;jingled=true;
 document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
 function saveCard(){if(!cardSel){alert("1枚選んでください");return}S.todayCard=cardSel;save();
 alert("今日の実験を決めました。次の操作は夜です。今夜、桟橋で会いましょう");go("map")}
