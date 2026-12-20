@@ -205,5 +205,5 @@ return `<div class="areaHead" style="color:${ic[2]}">${ic[0]} ${a}</div><div cla
 document.getElementById("summary").textContent=summaryText();
 }
 render();drawCards(false);go("map");
-</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script><div class="modal" id="cardModal" onclick="this.classList.remove('open')"><div class="bigCard" id="bigCard"></div></div>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload()})}</script><div class="modal" id="cardModal" onclick="this.classList.remove('open')"><div class="bigCard" id="bigCard"></div></div>
 </body></html>
