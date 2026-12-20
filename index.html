@@ -160,7 +160,7 @@ const posX=a[3]>1?(a[1]/(a[3]-1)*100):0,posY=a[4]>1?(a[2]/(a[4]-1)*100):0;
 document.getElementById("bigCard").innerHTML=`<h3>${c.name} <span style="color:#f5a623;float:right">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</span></h3><div class="bigArt" style="background-image:url(art${a[0]}.webp);background-size:${a[3]*100}% ${a[4]*100}%;background-position:${posX}% ${posY}%"></div><span class="chip" style="background:${ic[2]};margin-left:0">${c.area}・${c.timing}</span><p>${c.action}。</p><p style="color:#8a6d2f;font-weight:800">My KAIMIN</p>`;
 document.getElementById("cardModal").classList.add("open")}
 function toggleSound(){S.sound=S.sound===false?true:false;save();document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()}
-function jingle(){try{const night=new Date().getHours()>=17;const a=new Audio(night?"jingle-night.mp3":"jingle-morning.mp3");a.volume=0.2;a.play().catch(()=>{})}catch(e){}}
+function jingle(){try{const h=new Date().getHours();const night=h>=17||h<4;const a=new Audio(night?"jingle-night.mp3":"jingle-morning.mp3");a.volume=0.1;a.play().catch(()=>{})}catch(e){}}
 let jingled=false;document.addEventListener("click",e=>{if(e.target.id==="soundBtn")return;if(jingled)return;jingled=true;
 document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
 function saveCard(){if(!cardSel){alert("1枚選んでください");return}S.todayCard=cardSel;save();
