@@ -168,7 +168,7 @@ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.2)})}catch(e){}}
 let jingled=false;document.addEventListener("pointerdown",()=>{if(jingled)return;jingled=true;
 document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
 function saveCard(){if(!cardSel){alert("1枚選んでください");return}S.todayCard=cardSel;save();
-alert("今日の実験を決めました。今夜、桟橋で会いましょう");go("night")}
+alert("今日の実験を決めました。次の操作は夜です。今夜、桟橋で会いましょう");go("map")}
 function saveNight(){const m=document.getElementById("memo").value.trim();
 const rec=S.records.find(r=>r.date===today())||{date:today()};rec.memo=m;rec.closed=true;
 S.records=S.records.filter(r=>r.date!==today());S.records.push(rec);save();
