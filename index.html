@@ -120,6 +120,7 @@ const weekKey = () => {const d=new Date();const t=new Date(d.getFullYear(),d.get
 let S = JSON.parse(localStorage.getItem("mykaimin") || "null") || {stage:1,streak:0,tickets:2,records:[],tried:{},todayCard:null,drawn:null,lastDay:null,ticketWeek:null};
 if(S.ticketWeek!==weekKey()){if(S.ticketWeek)S.tickets=Math.max(S.tickets,2);S.ticketWeek=weekKey()}
 if(!S.v2){S.stage=Math.max(1,S.streak||1);S.v2=true;localStorage.setItem("mykaimin",JSON.stringify(S))}
+if(S.advancedFor&&S.advancedFor>today()){S.stage=Math.max(1,S.stage-1);S.advancedFor=null;localStorage.setItem("mykaimin",JSON.stringify(S))}
 if(S.lastDay&&S.lastDay<today()&&S.advancedFor!==today()){S.stage++;S.advancedFor=today();localStorage.setItem("mykaimin",JSON.stringify(S))}
 let sleepSel=null, doneSel=null, cardSel=null;
 function save(){localStorage.setItem("mykaimin",JSON.stringify(S));render()}
