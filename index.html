@@ -64,7 +64,7 @@ nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px
 .bigCard h3{margin:0 0 10px;font-size:22px;color:#17324a}
 .bigArt{aspect-ratio:4/3;border-radius:14px;border:3px solid #b48c3c;background-size:200% 200%}
 .bigCard .chip{margin:12px 0 8px}
-.bigCard p{margin:6px 0;line-height:1.7;color:#444}
+.bigCard p{margin:8px 0;line-height:1.7;color:#444;font-size:19px;font-weight:700}
 button{font:inherit;color:inherit}</style></head><body><div id="app">
 <header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div style="display:flex;gap:8px;align-items:center"><button id="soundBtn" onclick="toggleSound()" style="border:none;background:#fff;border-radius:999px;padding:8px 12px;font-size:18px">🔊</button><div class="badge" id="streak">連続 0日</div></div></header>
 <main>
@@ -158,7 +158,7 @@ return `<button class="card ${cardSel===id?'sel':''}" style="border-color:${card
 }
 function openCard(id){const c=CARDS.find(x=>x.id===id);const a=ART[id];const ic=ICON[c.area];const n=S.tried[id]||0;
 const posX=a[3]>1?(a[1]/(a[3]-1)*100):0,posY=a[4]>1?(a[2]/(a[4]-1)*100):0;
-document.getElementById("bigCard").innerHTML=`<h3>${c.name} <span style="color:#f5a623;float:right">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</span></h3><div class="bigArt" style="background-image:url(art${a[0]}.webp);background-size:${a[3]*104}% ${a[4]*138}%;background-position:${posX}% ${posY}%"></div><span class="chip" style="background:${ic[2]};margin-left:0">${c.area}・${c.timing}</span><p>${c.action}。</p><p style="color:#8a6d2f;font-weight:800">My KAIMIN</p>`;
+document.getElementById("bigCard").innerHTML=`<h3>${c.name} <span style="color:#f5a623;float:right">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</span></h3><img class="bigArt" src="cards/${id}.webp" alt="" style="width:100%;display:block;object-fit:cover"><span class="chip" style="background:${ic[2]};margin-left:0">${c.area}・${c.timing}</span><p>${c.action}。</p><p style="color:#8a6d2f;font-weight:800">My KAIMIN</p>`;
 document.getElementById("cardModal").classList.add("open")}
 function toggleSound(){S.sound=S.sound===false?true:false;save();document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()}
 function jingle(){try{const h=new Date().getHours();const night=h>=17||h<4;const a=new Audio(night?"jingle2-night.mp3":"jingle2-morning.mp3");a.volume=0.1;a.play().catch(()=>{})}catch(e){}}
