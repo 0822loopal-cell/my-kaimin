@@ -65,7 +65,7 @@ nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px
 .bigArt{aspect-ratio:4/3;border-radius:14px;border:3px solid #b48c3c;background-size:200% 200%}
 .bigCard .chip{margin:12px 0 8px}
 .bigCard p{margin:8px 0;line-height:1.7;color:#444;font-size:19px;font-weight:700}
-button{font:inherit;color:inherit}</style></head><body><div id="app">
+button{font:inherit;color:inherit}.bubbleWrap{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:99}.bubbleBox{display:flex;align-items:flex-end;gap:10px;padding:20px;max-width:92vw}.bubbleBox img{width:110px}.bubble{background:#fff;border-radius:24px;padding:22px;font-size:18px;font-weight:700;color:#17324a;position:relative;max-width:62vw}.bubble button{display:block;margin:14px 0 0 auto;background:#1d7f8c;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:700}.cardBody p{min-height:2.8em}.nm{min-height:1.4em}</style></head><body><div id="app">
 <header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div style="display:flex;gap:8px;align-items:center"><button id="soundBtn" onclick="toggleSound()" style="border:none;background:#fff;border-radius:999px;padding:8px 12px;font-size:18px">🔊</button><div class="badge" id="streak">連続 0日</div></div></header>
 <main>
 <section class="screen on" id="s-map">
@@ -141,7 +141,7 @@ S.records=S.records.filter(r=>r.date!==rec.date);S.records.push(rec);
 if(S.lastDay!==today()){S.streak++;S.lastDay=today()}
 if(doneSel==="やった"&&S.todayCard){S.tried[S.todayCard]=(S.tried[S.todayCard]||0)+1}
 if(doneSel==="やらなかった"&&S.tickets>0){S.tickets--}
-save();alert(sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます");go("card");
+save();showBubble("yokune-cut.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
 }
 function drawCards(force){
 if(!force&&S.drawn&&S.drawn.date===today()){renderCards(S.drawn.ids);return}
@@ -165,7 +165,7 @@ function jingle(){try{const h=new Date().getHours();const night=h>=17||h<4;const
 let jingled=false;document.addEventListener("click",e=>{if(e.target.id==="soundBtn")return;if(jingled)return;jingled=true;
 document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
 function saveCard(){if(!cardSel){alert("1枚選んでください");return}S.todayCard=cardSel;save();
-alert("今日の実験を決めました。次の操作は夜です。今夜、桟橋で会いましょう");go("map")}
+showBubble("kaimei-cut.png","今日の実験を決めました。次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
 function saveNight(){const m=document.getElementById("memo").value.trim();
 const rec=S.records.find(r=>r.date===today())||{date:today()};rec.memo=m;rec.closed=true;
 S.records=S.records.filter(r=>r.date!==today());S.records.push(rec);save();
@@ -209,4 +209,4 @@ const lb=document.getElementById("letterBtn");if(lb){const n=S.records.filter(r=
 }
 render();drawCards(false);go("map");
 </script><div class="modal" id="cardModal" onclick="this.classList.remove('open')"><div class="bigCard" id="bigCard"></div></div>
-<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v44</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script></body></html>
+<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v45</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
