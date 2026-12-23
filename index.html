@@ -67,7 +67,8 @@ nav button.on{color:#e4572e}nav i{display:block;font-style:normal;font-size:20px
 .bigCard p{margin:8px 0;line-height:1.7;color:#444;font-size:19px;font-weight:700}
 @keyframes cardGet{0%{transform:scale(.3) rotate(-6deg);opacity:0}55%{transform:scale(1.12) rotate(2deg);opacity:1}75%{transform:scale(.96) rotate(-1deg)}100%{transform:scale(1) rotate(0)}}
 .getCard{animation:cardGet .65s cubic-bezier(.2,1.4,.4,1)}
-.getTitle{text-align:center;font-size:26px;font-weight:900;color:#e4572e;margin:0 0 12px;letter-spacing:1px}
+.getTitle{text-align:center;font-size:28px;font-weight:900;color:#ffd95e;text-shadow:0 2px 10px rgba(0,0,0,.6);margin:0 0 12px;letter-spacing:1px}
+#getCard{border-color:#6b4a1f;box-shadow:inset 0 0 0 3px #d9a441,0 18px 50px rgba(0,0,0,.5)}
 .getBtn{display:block;width:100%;margin-top:14px;background:#1d7f8c;color:#fff;border:0;border-radius:999px;padding:14px;font-size:17px;font-weight:800}
 button{font:inherit;color:inherit}.bubbleWrap{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:99}.bubbleBox{display:flex;align-items:flex-end;gap:10px;padding:20px;max-width:92vw}.bubbleBox img{width:110px}.bubble{background:#fff;border-radius:24px;padding:22px;font-size:18px;font-weight:700;color:#17324a;position:relative;max-width:62vw}.bubble button{display:block;margin:14px 0 0 auto;background:#1d7f8c;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:700}.cardBody p{min-height:2.8em}.nm{min-height:1.4em}</style></head><body><div id="app">
 <header><h1>My KAIMIN<small>一日1分、時間の遅い島へ</small></h1><div style="display:flex;gap:8px;align-items:center"><button id="soundBtn" onclick="toggleSound()" style="border:none;background:#fff;border-radius:999px;padding:8px 12px;font-size:18px">🔊</button><div class="badge" id="streak">連続 0日</div></div></header>
@@ -138,9 +139,9 @@ document.querySelectorAll("#sleepChoices .choice").forEach(b=>b.onclick=()=>{sle
 document.getElementById("stamp").classList.toggle("on",sleepSel==="よく寝た")});
 document.querySelectorAll("#doneChoices .choice").forEach(b=>b.onclick=()=>{doneSel=b.dataset.v;pick(b)});
 function saveMorning(){
-if(!sleepSel||!doneSel){showBubble("yokune-v64.png","2つ選んでください");return}
+if(!sleepSel||!doneSel){showBubble("yokune-v65.png","2つ選んでください");return}
 const prev=S.records.find(r=>r.date===today());
-if(prev&&prev.sleep){showBubble("yokune-v64.png","今日の朝の記録は済んでいます。島はそのまま進んでいます",()=>go("card"));return}
+if(prev&&prev.sleep){showBubble("yokune-v65.png","今日の朝の記録は済んでいます。島はそのまま進んでいます",()=>go("card"));return}
 const rec={...(prev||{}),date:today(),sleep:sleepSel,done:doneSel,card:S.todayCard};
 S.records=S.records.filter(r=>r.date!==rec.date);S.records.push(rec);
 if(S.lastDay!==today()){S.streak++;S.lastDay=today()}
@@ -148,11 +149,11 @@ if(doneSel==="やった"&&S.todayCard){S.tried[S.todayCard]=(S.tried[S.todayCard
 if(doneSel==="やらなかった"&&S.tickets>0){S.tickets--}
 save();
 if(doneSel==="やった"&&S.todayCard){showGotCard(S.todayCard);return}
-showBubble("yokune-v64.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
+showBubble("yokune-v65.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
 }
 function showGotCard(id){const c=CARDS.find(x=>x.id===id);const ic=ICON[c.area];const n=S.tried[id]||0;
 const msg=n>=3?"3回目！「わたしの条件」になりました":n===2?"2回目！銀色のカードになりました":"カードをゲットしました！";
-document.getElementById("getCard").innerHTML=`<p class="getTitle">★ カードゲット！ ★</p><h3>${c.name} <span style="color:#f5a623;float:right">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</span></h3><img class="bigArt" src="cards/${id}.webp" alt="" style="width:100%;display:block;object-fit:cover"><span class="chip" style="background:${ic[2]};margin-left:0">${c.area}・${c.timing}</span><p>${msg}</p><button class="getBtn" onclick="closeGotCard()">今日の実験へ</button>`;
+document.getElementById("getCard").innerHTML=`<h3>${c.name} <span style="color:#f5a623;float:right">${"★".repeat(Math.min(3,n))}${"☆".repeat(Math.max(0,3-n))}</span></h3><img class="bigArt" src="cards/${id}.webp" alt="" style="width:100%;display:block;object-fit:cover"><span class="chip" style="background:${ic[2]};margin-left:0">${c.area}・${c.timing}</span><p style="font-size:16px;font-weight:600">${c.action}。</p><p style="font-size:16px;color:#e4572e">${msg}</p><p style="color:#8a6d2f;font-weight:800;font-size:13px;margin-bottom:0">My KAIMIN</p>`;
 const m=document.getElementById("getModal");const g=document.getElementById("getCard");g.classList.remove("getCard");m.classList.add("open");void g.offsetWidth;g.classList.add("getCard")}
 function closeGotCard(){document.getElementById("getModal").classList.remove("open");go("card")}
 function drawCards(force){
@@ -176,12 +177,12 @@ function toggleSound(){S.sound=S.sound===false?true:false;save();document.getEle
 function jingle(){try{const h=new Date().getHours();const night=h>=17||h<4;const a=new Audio(night?"jingle2-night.mp3":"jingle2-morning.mp3");a.volume=0.1;a.play().catch(()=>{})}catch(e){}}
 let jingled=false;document.addEventListener("click",e=>{if(e.target.id==="soundBtn")return;if(jingled)return;jingled=true;
 document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
-function saveCard(){if(!cardSel){showBubble("kaimei-v64.png","1枚選んでください");return}S.todayCard=cardSel;save();
-showBubble("kaimei-v64.png","今日の実験を決めました。次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
+function saveCard(){if(!cardSel){showBubble("kaimei-v65.png","1枚選んでください");return}S.todayCard=cardSel;save();
+showBubble("kaimei-v65.png","今日の実験を決めました。次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
 function saveNight(){const m=document.getElementById("memo").value.trim();
 const rec=S.records.find(r=>r.date===today())||{date:today()};rec.memo=m;rec.closed=true;
 S.records=S.records.filter(r=>r.date!==today());S.records.push(rec);save();
-showBubble("moni-v64.png","コテージに帰りました。おつかれさまでした");go("map")}
+showBubble("moni-v65.png","コテージに帰りました。おつかれさまでした");go("map")}
 function summaryText(){
 const r=S.records.slice(-7);if(!r.length)return "記録がたまると、ここに滞在記録ができます。";
 const lines=r.map(x=>{const c=CARDS.find(k=>k.id===x.card);
@@ -190,8 +191,8 @@ const confirmed=Object.entries(S.tried).filter(([k,v])=>v>=3).map(([k])=>CARDS.f
 return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、")||"まだ探索中");
 }
 function letterReady(){const n=S.records.filter(r=>r.sleep).length;return Math.floor(n/7)>(S.announced||0)}
-function sendLetter(){if(!letterReady()){const n=S.records.filter(r=>r.sleep).length;const left=7-(n%7||7);showBubble("kaimei-v64.png","島からの手紙は、朝の記録が7日分たまってから受け取れます");return}const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank");S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();render()}
-function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());showBubble("yadori-v64.png","コピーしました")}
+function sendLetter(){if(!letterReady()){const n=S.records.filter(r=>r.sleep).length;const left=7-(n%7||7);showBubble("kaimei-v65.png","島からの手紙は、朝の記録が7日分たまってから受け取れます");return}const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank");S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();render()}
+function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());showBubble("yadori-v65.png","コピーしました")}
 function dismissAnnounce(){S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();document.getElementById("weekAnnounce").style.display="none"}
 function restoreToday(){const rec=S.records.find(r=>r.date===today());
 if(rec&&rec.sleep){sleepSel=rec.sleep;doneSel=rec.done;
@@ -220,5 +221,5 @@ document.getElementById("summary").textContent=summaryText();
 const lb=document.getElementById("letterBtn");if(lb){const n=S.records.filter(r=>r.sleep).length;const ready=letterReady();lb.disabled=!ready;lb.style.opacity=ready?"1":".45";lb.textContent=ready?"島からの手紙を受け取る":"島からの手紙（朝の記録 "+(n%7)+"/7日）";const ln=document.getElementById("letterNote");if(ln)ln.textContent=ready?"この記録を任意で共有すると、AIが「島からの手紙」として整理して返します。診断や治療の判断ではありません。":"朝の記録が7日分たまると、カイメイが「島からの手紙」を届ける準備をします。"}
 }
 render();drawCards(false);go("map");
-</script><div class="modal" id="cardModal" onclick="this.classList.remove('open')"><div class="bigCard" id="bigCard"></div></div><div class="modal" id="getModal" style="z-index:60" onclick="if(event.target===this)closeGotCard()"><div class="bigCard getCard" id="getCard"></div></div>
-<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v64</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
+</script><div class="modal" id="cardModal" onclick="this.classList.remove('open')"><div class="bigCard" id="bigCard"></div></div><div class="modal" id="getModal" style="z-index:60" onclick="if(event.target===this)closeGotCard()"><div style="width:min(88vw,380px)"><p class="getTitle">★ カードゲット！ ★</p><div class="bigCard getCard" id="getCard" style="width:auto"></div><button class="getBtn" onclick="closeGotCard()">今日の実験へ</button></div></div>
+<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v65</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
