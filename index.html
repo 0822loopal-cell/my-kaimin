@@ -100,6 +100,7 @@ button{font:inherit;color:inherit}.bubbleWrap{position:fixed;inset:0;background:
 <div class="hero"><img src="night.webp" alt="夕日のデッキ" style="aspect-ratio:9/11"><div class="cap"><b>コテージに帰る</b><p>桟橋を渡る前に、頭に残っていることを明日に1行だけ置いてください。書かなくても帰れます。</p></div></div>
 <p style="height:6px"></p>
 <textarea id="memo" placeholder="明日に置く1行（任意）"></textarea>
+<p style="font-size:13px;color:#71808f;line-height:1.7;margin:8px 2px 14px">例：明日10時に確認メールを送る／明日、買い物に行く／あの件は明日の朝に確認する<br>日記ではなく、明日やること・気になることを1つだけ置いてください。</p>
 <button class="btn" onclick="saveNight()">コテージに帰る</button>
 </section>
 <section class="screen" id="s-book">
@@ -133,15 +134,15 @@ document.querySelectorAll("#sleepChoices .choice").forEach(b=>b.onclick=()=>{sle
 document.getElementById("stamp").classList.toggle("on",sleepSel==="よく寝た")});
 document.querySelectorAll("#doneChoices .choice").forEach(b=>b.onclick=()=>{doneSel=b.dataset.v;pick(b)});
 function saveMorning(){
-if(!sleepSel||!doneSel){showBubble("yokune-v62.png","2つ選んでください");return}
+if(!sleepSel||!doneSel){showBubble("yokune-v63.png","2つ選んでください");return}
 const prev=S.records.find(r=>r.date===today());
-if(prev&&prev.sleep){showBubble("yokune-v62.png","今日の朝の記録は済んでいます。島はそのまま進んでいます",()=>go("card"));return}
+if(prev&&prev.sleep){showBubble("yokune-v63.png","今日の朝の記録は済んでいます。島はそのまま進んでいます",()=>go("card"));return}
 const rec={...(prev||{}),date:today(),sleep:sleepSel,done:doneSel,card:S.todayCard};
 S.records=S.records.filter(r=>r.date!==rec.date);S.records.push(rec);
 if(S.lastDay!==today()){S.streak++;S.lastDay=today()}
 if(doneSel==="やった"&&S.todayCard){S.tried[S.todayCard]=(S.tried[S.todayCard]||0)+1}
 if(doneSel==="やらなかった"&&S.tickets>0){S.tickets--}
-save();showBubble("yokune-v62.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
+save();showBubble("yokune-v63.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
 }
 function drawCards(force){
 if(!force&&S.drawn&&S.drawn.date===today()){renderCards(S.drawn.ids);return}
@@ -164,12 +165,12 @@ function toggleSound(){S.sound=S.sound===false?true:false;save();document.getEle
 function jingle(){try{const h=new Date().getHours();const night=h>=17||h<4;const a=new Audio(night?"jingle2-night.mp3":"jingle2-morning.mp3");a.volume=0.1;a.play().catch(()=>{})}catch(e){}}
 let jingled=false;document.addEventListener("click",e=>{if(e.target.id==="soundBtn")return;if(jingled)return;jingled=true;
 document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
-function saveCard(){if(!cardSel){showBubble("kaimei-v62.png","1枚選んでください");return}S.todayCard=cardSel;save();
-showBubble("kaimei-v62.png","今日の実験を決めました。次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
+function saveCard(){if(!cardSel){showBubble("kaimei-v63.png","1枚選んでください");return}S.todayCard=cardSel;save();
+showBubble("kaimei-v63.png","今日の実験を決めました。次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
 function saveNight(){const m=document.getElementById("memo").value.trim();
 const rec=S.records.find(r=>r.date===today())||{date:today()};rec.memo=m;rec.closed=true;
 S.records=S.records.filter(r=>r.date!==today());S.records.push(rec);save();
-showBubble("moni-v62.png","コテージに帰りました。おつかれさまでした");go("map")}
+showBubble("moni-v63.png","コテージに帰りました。おつかれさまでした");go("map")}
 function summaryText(){
 const r=S.records.slice(-7);if(!r.length)return "記録がたまると、ここに滞在記録ができます。";
 const lines=r.map(x=>{const c=CARDS.find(k=>k.id===x.card);
@@ -178,8 +179,8 @@ const confirmed=Object.entries(S.tried).filter(([k,v])=>v>=3).map(([k])=>CARDS.f
 return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、")||"まだ探索中");
 }
 function letterReady(){const n=S.records.filter(r=>r.sleep).length;return Math.floor(n/7)>(S.announced||0)}
-function sendLetter(){if(!letterReady()){const n=S.records.filter(r=>r.sleep).length;const left=7-(n%7||7);showBubble("kaimei-v62.png","島からの手紙は、朝の記録が7日分たまってから受け取れます");return}const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank");S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();render()}
-function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());showBubble("yadori-v62.png","コピーしました")}
+function sendLetter(){if(!letterReady()){const n=S.records.filter(r=>r.sleep).length;const left=7-(n%7||7);showBubble("kaimei-v63.png","島からの手紙は、朝の記録が7日分たまってから受け取れます");return}const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank");S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();render()}
+function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());showBubble("yadori-v63.png","コピーしました")}
 function dismissAnnounce(){S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();document.getElementById("weekAnnounce").style.display="none"}
 function restoreToday(){const rec=S.records.find(r=>r.date===today());
 if(rec&&rec.sleep){sleepSel=rec.sleep;doneSel=rec.done;
@@ -209,4 +210,4 @@ const lb=document.getElementById("letterBtn");if(lb){const n=S.records.filter(r=
 }
 render();drawCards(false);go("map");
 </script><div class="modal" id="cardModal" onclick="this.classList.remove('open')"><div class="bigCard" id="bigCard"></div></div>
-<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v62</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
+<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v63</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
