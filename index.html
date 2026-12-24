@@ -92,9 +92,9 @@ button{font:inherit;color:inherit}.bubbleWrap{position:fixed;inset:0;background:
 <section class="screen on" id="s-map">
 <div id="weekAnnounce" style="display:none;background:linear-gradient(135deg,#fff3d6,#ffe3ec);border:3px solid #f5a623;border-radius:18px;padding:16px;margin-bottom:14px;text-align:center"><img src="kaimei.webp" alt="カイメイ" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.2)"><br><b style="font-size:19px;color:#17324a">カイメイ「7日間の滞在記録ができましたよ」</b><p style="margin:8px 0;color:#555">カイメイが手紙を届ける準備をしています。</p><button class="btn" onclick="sendLetter()">島からの手紙を受け取る</button><button class="btn sub" onclick="dismissAnnounce()">あとで</button></div>
 <div class="hero"><div class="mapWrap"><img src="map.webp" alt="南の島のマップ"><div id="nodes"></div></div><div class="cap"><b id="stageLabel">ステージ1</b><p id="stageText">桟橋を渡って、島の滞在が始まります。眠れたかどうかではなく、実験した事実で進みます。</p></div></div>
-<div class="mission"><h3>今日の島ミッション <span id="missionCount">0/3</span></h3><div class="missionBar"><i id="missionFill" style="width:0%"></i></div><div id="missionRows"></div><p class="note" style="margin:10px 0 0">できなくても罰はありません。島の星は、朝・実験・夜で貯まります。</p></div>
+<div class="mission"><h3>今日の島ミッション <span id="missionCount">0/3</span></h3><div class="missionBar"><i id="missionFill" style="width:0%"></i></div><div id="missionRows"></div><p class="note" style="margin:10px 0 0">できなくても大丈夫です。島の星は、朝・実験・夜で貯まります。</p></div>
 <button class="btn" onclick="go('morning')">朝の記録をする（30秒）</button>
-<p class="note" id="ticketNote">お休みチケット 残り2枚 ・ できなかった日も罰はありません</p>
+<p class="note" id="ticketNote">お休みチケット 残り2枚 ・ できなかった日も大丈夫です</p>
 </section>
 <section class="screen" id="s-morning">
 <h2>YOKUNE？</h2><p class="lead">水上コテージの朝です。昨夜はどうでしたか。</p>
@@ -160,9 +160,9 @@ document.querySelectorAll("#sleepChoices .choice").forEach(b=>b.onclick=()=>{sle
 document.getElementById("stamp").classList.toggle("on",sleepSel==="よく寝た")});
 document.querySelectorAll("#doneChoices .choice").forEach(b=>b.onclick=()=>{doneSel=b.dataset.v;pick(b)});
 function saveMorning(){
-if(!sleepSel||!doneSel){showBubble("yokune-v68.png","2つ選んでください");return}
+if(!sleepSel||!doneSel){showBubble("yokune-v69.png","2つ選んでください");return}
 const prev=S.records.find(r=>r.date===today());
-if(prev&&prev.sleep){showBubble("yokune-v68.png","今日の朝の記録は済んでいます。島はそのまま進んでいます",()=>go("card"));return}
+if(prev&&prev.sleep){showBubble("yokune-v69.png","今日の朝の記録は済んでいます。島はそのまま進んでいます",()=>go("card"));return}
 const rec={...(prev||{}),date:today(),sleep:sleepSel,done:doneSel,card:S.todayCard};
 S.records=S.records.filter(r=>r.date!==rec.date);S.records.push(rec);
 if(S.lastDay!==today()){S.streak++;S.lastDay=today()}
@@ -171,7 +171,7 @@ if(doneSel==="やらなかった"&&S.tickets>0){S.tickets--}
 award("morning",1);if(doneSel==="やった"&&S.todayCard)award("get",2);checkMissionBonus();
 save();
 if(doneSel==="やった"&&S.todayCard){showGotCard(S.todayCard);return}
-showBubble("yokune-v68.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
+showBubble("yokune-v69.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
 }
 function playGetSound(){if(S.sound===false)return;try{const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();const notes=[659.25,783.99,1046.5,1318.51];notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;const t=ctx.currentTime+i*0.07;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.045,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.6)})}catch(e){}}
 function showGotCard(id){playGetSound();const c=CARDS.find(x=>x.id===id);const ic=ICON[c.area];const n=S.tried[id]||0;
@@ -200,12 +200,12 @@ function toggleSound(){S.sound=S.sound===false?true:false;save();document.getEle
 function jingle(){try{const h=new Date().getHours();const night=h>=17||h<4;const a=new Audio(night?"jingle2-night.mp3":"jingle2-morning.mp3");a.volume=0.1;a.play().catch(()=>{})}catch(e){}}
 let jingled=false;document.addEventListener("click",e=>{if(e.target.id==="soundBtn")return;if(jingled)return;jingled=true;
 document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
-function saveCard(){if(!cardSel){showBubble("kaimei-v68.png","1枚選んでください");return}S.todayCard=cardSel;S.cardDate=today();const got=award("card",1);const bonus=checkMissionBonus();save();
-showBubble("kaimei-v68.png","今日の実験を決めました。"+(got?"⭐島の星+1。":"")+(bonus?"ミッション完了！⭐+2。":"")+"次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
+function saveCard(){if(!cardSel){showBubble("kaimei-v69.png","1枚選んでください");return}S.todayCard=cardSel;S.cardDate=today();const got=award("card",1);const bonus=checkMissionBonus();save();
+showBubble("kaimei-v69.png","今日の実験を決めました。"+(got?"⭐島の星+1。":"")+(bonus?"ミッション完了！⭐+2。":"")+"次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
 function saveNight(){const m=document.getElementById("memo").value.trim();
 const rec=S.records.find(r=>r.date===today())||{date:today()};rec.memo=m;rec.closed=true;
 S.records=S.records.filter(r=>r.date!==today());S.records.push(rec);const got=award("night",1);const bonus=checkMissionBonus();save();
-showBubble("moni-v68.png","コテージに帰りました。"+(got?"⭐島の星+1。":"")+(bonus?"今日の島ミッション完了！⭐+2。":"")+"おつかれさまでした");go("map")}
+showBubble("moni-v69.png","コテージに帰りました。"+(got?"⭐島の星+1。":"")+(bonus?"今日の島ミッション完了！⭐+2。":"")+"おつかれさまでした");go("map")}
 function summaryText(){
 const r=S.records.slice(-7);if(!r.length)return "記録がたまると、ここに滞在記録ができます。";
 const lines=r.map(x=>{const c=CARDS.find(k=>k.id===x.card);
@@ -214,8 +214,8 @@ const confirmed=Object.entries(S.tried).filter(([k,v])=>v>=3).map(([k])=>CARDS.f
 return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、")||"まだ探索中");
 }
 function letterReady(){const n=S.records.filter(r=>r.sleep).length;return Math.floor(n/7)>(S.announced||0)}
-function sendLetter(){if(!letterReady()){const n=S.records.filter(r=>r.sleep).length;const left=7-(n%7||7);showBubble("kaimei-v68.png","島からの手紙は、朝の記録が7日分たまってから受け取れます");return}const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank");S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();render()}
-function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());showBubble("yadori-v68.png","コピーしました")}
+function sendLetter(){if(!letterReady()){const n=S.records.filter(r=>r.sleep).length;const left=7-(n%7||7);showBubble("kaimei-v69.png","島からの手紙は、朝の記録が7日分たまってから受け取れます");return}const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank");S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();render()}
+function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());showBubble("yadori-v69.png","コピーしました")}
 function dismissAnnounce(){S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();document.getElementById("weekAnnounce").style.display="none"}
 function restoreToday(){const rec=S.records.find(r=>r.date===today());
 if(rec&&rec.sleep){sleepSel=rec.sleep;doneSel=rec.done;
@@ -239,7 +239,7 @@ const wk=Math.floor((S.stage-1)/7),cur=(S.stage-1)%7+1;const doneToday=S.records
 const PTS=[[32,94],[38,86],[46,78],[55,70],[63,62],[68,55],[66,49],[59,44],[52,40],[46,37],[42,34],[41,31],[44,28],[48,26]];
 const pos=i=>{const t=i/27*(PTS.length-1),j=Math.min(PTS.length-2,Math.floor(t)),f=t-j;return[PTS[j][0]+(PTS[j+1][0]-PTS[j][0])*f,PTS[j][1]+(PTS[j+1][1]-PTS[j][1])*f]};
 document.getElementById("nodes").innerHTML=Array.from({length:7},(_,i)=>{const n=i+1,[x,y]=pos(i*4.5);const d=52-20*(i/6);const cls=n<cur?"done":n===cur?"now":"next";const sz=n===cur?d+18:d;return `<div class="node ${cls}" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${(n<cur||(n===cur&&doneToday))?"★":n}</div>`}).join("");
-document.getElementById("ticketNote").textContent=`お休みチケット 残り${S.tickets}枚 ・ できなかった日も罰はありません`;
+document.getElementById("ticketNote").textContent=`お休みチケット 残り${S.tickets}枚 ・ できなかった日も大丈夫です`;
 const got=CARDS.filter(c=>S.tried[c.id]).length;
 document.getElementById("bookLead").textContent=`ゲット ${got} / 28枚。2回試すと銀色、3回で金色の「わたしの条件」になります。`;
 document.getElementById("bookList").innerHTML=AREAS.map(a=>{const ic=ICON[a];
@@ -252,4 +252,4 @@ const lb=document.getElementById("letterBtn");if(lb){const n=S.records.filter(r=
 }
 render();drawCards(false);go("map");
 </script><div class="modal" id="cardModal" onclick="this.classList.remove('open')"><div class="bigCard" id="bigCard"></div></div><div class="modal" id="getModal" style="z-index:60" onclick="if(event.target===this)closeGotCard()"><div style="width:min(88vw,380px)"><p class="getTitle">★ カードゲット！ ★</p><div class="bigCard getCard" id="getCard" style="width:auto"></div><button class="getBtn" onclick="closeGotCard()">今日の実験へ</button></div></div>
-<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v68</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
+<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v69</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
