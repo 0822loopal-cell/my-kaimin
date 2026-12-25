@@ -131,6 +131,8 @@ button{font:inherit;color:inherit}.bubbleWrap{position:fixed;inset:0;background:
 <button class="btn ghost" onclick="playTalk('ganbatta')">頑張った</button>
 <button class="btn ghost" onclick="playTalk('tsukareta')">疲れた</button>
 <button class="btn ghost" onclick="playTalk('tsurai')">つらかった</button>
+<button class="btn ghost" onclick="playTalk('iraira')">イライラした</button>
+<button class="btn ghost" onclick="playTalk('futsuu')">ふつうだった</button>
 </div></div>
 <button class="btn" onclick="saveNight()">コテージに帰る</button>
 </section>
@@ -169,9 +171,9 @@ document.querySelectorAll("#sleepChoices .choice").forEach(b=>b.onclick=()=>{sle
 document.getElementById("stamp").classList.toggle("on",sleepSel==="よく寝た")});
 document.querySelectorAll("#doneChoices .choice").forEach(b=>b.onclick=()=>{doneSel=b.dataset.v;pick(b)});
 function saveMorning(){
-if(!sleepSel||!doneSel){showBubble("yokune-v71.png","2つ選んでください");return}
+if(!sleepSel||!doneSel){showBubble("yokune-v72.png","2つ選んでください");return}
 const prev=S.records.find(r=>r.date===today());
-if(prev&&prev.sleep){showBubble("yokune-v71.png","今日の朝の記録は済んでいます。島はそのまま進んでいます",()=>go("card"));return}
+if(prev&&prev.sleep){showBubble("yokune-v72.png","今日の朝の記録は済んでいます。島はそのまま進んでいます",()=>go("card"));return}
 const rec={...(prev||{}),date:today(),sleep:sleepSel,done:doneSel,card:S.todayCard};
 S.records=S.records.filter(r=>r.date!==rec.date);S.records.push(rec);
 if(S.lastDay!==today()){S.streak++;S.lastDay=today()}
@@ -180,7 +182,7 @@ if(doneSel==="やらなかった"&&S.tickets>0){S.tickets--}
 award("morning",1);if(doneSel==="やった"&&S.todayCard)award("get",2);checkMissionBonus();
 save();
 if(doneSel==="やった"&&S.todayCard){showGotCard(S.todayCard);return}
-showBubble("yokune-v71.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
+showBubble("yokune-v72.png",sleepSel==="よく寝た"?"YOKUNE！島が1ステージ進みました":"眠れなかった日も、島は進みます",()=>go("card"));
 }
 function playGetSound(){if(S.sound===false)return;try{const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();const notes=[659.25,783.99,1046.5,1318.51];notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;const t=ctx.currentTime+i*0.07;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.045,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.6)})}catch(e){}}
 function showGotCard(id){playGetSound();const c=CARDS.find(x=>x.id===id);const ic=ICON[c.area];const n=S.tried[id]||0;
@@ -209,12 +211,12 @@ function toggleSound(){S.sound=S.sound===false?true:false;save();document.getEle
 function jingle(){try{const h=new Date().getHours();const night=h>=17||h<4;const a=new Audio(night?"jingle2-night.mp3":"jingle2-morning.mp3");a.volume=0.1;a.play().catch(()=>{})}catch(e){}}
 let jingled=false;document.addEventListener("click",e=>{if(e.target.id==="soundBtn")return;if(jingled)return;jingled=true;
 document.getElementById("soundBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)jingle()},{once:false});
-function saveCard(){if(!cardSel){showBubble("kaimei-v71.png","1枚選んでください");return}S.todayCard=cardSel;S.cardDate=today();const got=award("card",1);const bonus=checkMissionBonus();save();
-showBubble("kaimei-v71.png","今日の実験を決めました。"+(got?"⭐島の星+1。":"")+(bonus?"ミッション完了！⭐+2。":"")+"次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
+function saveCard(){if(!cardSel){showBubble("kaimei-v72.png","1枚選んでください");return}S.todayCard=cardSel;S.cardDate=today();const got=award("card",1);const bonus=checkMissionBonus();save();
+showBubble("kaimei-v72.png","今日の実験を決めました。"+(got?"⭐島の星+1。":"")+(bonus?"ミッション完了！⭐+2。":"")+"次の操作は夜です。今夜、桟橋で会いましょう",()=>go("map"))}
 function saveNight(){const m=document.getElementById("memo").value.trim();
 const rec=S.records.find(r=>r.date===today())||{date:today()};rec.memo=m;rec.closed=true;
 S.records=S.records.filter(r=>r.date!==today());S.records.push(rec);const got=award("night",1);const bonus=checkMissionBonus();save();
-showBubble("moni-v71.png","コテージに帰りました。"+(got?"⭐島の星+1。":"")+(bonus?"今日の島ミッション完了！⭐+2。":"")+"おつかれさまでした");go("map")}
+showBubble("moni-v72.png","コテージに帰りました。"+(got?"⭐島の星+1。":"")+(bonus?"今日の島ミッション完了！⭐+2。":"")+"おつかれさまでした");go("map")}
 function summaryText(){
 const r=S.records.slice(-7);if(!r.length)return "記録がたまると、ここに滞在記録ができます。";
 const lines=r.map(x=>{const c=CARDS.find(k=>k.id===x.card);
@@ -223,8 +225,8 @@ const confirmed=Object.entries(S.tried).filter(([k,v])=>v>=3).map(([k])=>CARDS.f
 return "\n"+lines.join("\n")+"\nわたしの条件候補: "+(confirmed.join("、")||"まだ探索中");
 }
 function letterReady(){const n=S.records.filter(r=>r.sleep).length;return Math.floor(n/7)>(S.announced||0)}
-function sendLetter(){if(!letterReady()){const n=S.records.filter(r=>r.sleep).length;const left=7-(n%7||7);showBubble("kaimei-v71.png","島からの手紙は、朝の記録が7日分たまってから受け取れます");return}const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank");S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();render()}
-function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());showBubble("yadori-v71.png","コピーしました")}
+function sendLetter(){if(!letterReady()){const n=S.records.filter(r=>r.sleep).length;const left=7-(n%7||7);showBubble("kaimei-v72.png","島からの手紙は、朝の記録が7日分たまってから受け取れます");return}const u="https://docs.google.com/forms/d/e/1FAIpQLSfrmorGX3EDB9f00Ge6q0dz7AuNqCwEVEu2aJnEpMvlR3aJLw/viewform?usp=pp_url&entry.1812177260="+encodeURIComponent(summaryText());window.open(u,"_blank");S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();render()}
+function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(summaryText());showBubble("yadori-v72.png","コピーしました")}
 function dismissAnnounce(){S.announced=Math.floor(S.records.filter(r=>r.sleep).length/7);save();document.getElementById("weekAnnounce").style.display="none"}
 function restoreToday(){const rec=S.records.find(r=>r.date===today());
 if(rec&&rec.sleep){sleepSel=rec.sleep;doneSel=rec.done;
@@ -261,4 +263,4 @@ const lb=document.getElementById("letterBtn");if(lb){const n=S.records.filter(r=
 }
 render();drawCards(false);go("map");
 </script><div class="modal" id="cardModal" onclick="this.classList.remove('open')"><div class="bigCard" id="bigCard"></div></div><div class="modal" id="getModal" style="z-index:60" onclick="if(event.target===this)closeGotCard()"><div style="width:min(88vw,380px)"><p class="getTitle">★ カードゲット！ ★</p><div class="bigCard getCard" id="getCard" style="width:auto"></div><button class="getBtn" onclick="closeGotCard()">今日の実験へ</button></div></div>
-<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v71</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div id="talkWrap" style="display:none;position:fixed;inset:0;background:#0b1c26;z-index:60;flex-direction:column;align-items:center;justify-content:center"><video id="talkVideo" playsinline style="width:100%;max-height:88vh" src=""></video><button onclick="closeTalk()" style="margin-top:12px;background:#fff;color:#123;border:0;border-radius:999px;padding:10px 26px;font-size:15px">閉じる</button></div><script>const TALK={tanoshii:["talk-yokune.mp4"],ganbatta:["talk-kaimei.mp4"],tsukareta:["talk-moni.mp4"],tsurai:["talk-yadori.mp4"]};function playTalk(key){const list=TALK[key]||[];if(!list.length)return;let last="";try{last=localStorage.getItem("mykaiminTalkLast_"+key)||""}catch(e){}let pool=list.length>1?list.filter(x=>x!==last):list;const src=pool[Math.floor(Math.random()*pool.length)];try{localStorage.setItem("mykaiminTalkLast_"+key,src)}catch(e){}const w=document.getElementById("talkWrap");const v=document.getElementById("talkVideo");v.src=src;w.style.display="flex";v.currentTime=0;v.play().catch(()=>{})}function closeTalk(){const v=document.getElementById("talkVideo");v.pause();v.removeAttribute("src");v.load();document.getElementById("talkWrap").style.display="none"}document.getElementById("talkVideo").addEventListener("ended",closeTalk)</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
+<div id="verMark" style="text-align:center;font-size:11px;color:#999;padding:4px 0 90px">v72</div><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}</script><div id="talkWrap" style="display:none;position:fixed;inset:0;background:#0b1c26;z-index:60;flex-direction:column;align-items:center;justify-content:center"><video id="talkVideo" playsinline style="width:100%;max-height:88vh" src=""></video><button onclick="closeTalk()" style="margin-top:12px;background:#fff;color:#123;border:0;border-radius:999px;padding:10px 26px;font-size:15px">閉じる</button></div><script>const TALK={tanoshii:["talk-yokune.mp4"],ganbatta:["talk-kaimei.mp4"],tsukareta:["talk-moni.mp4"],tsurai:["talk-yadori.mp4"],iraira:["talk-moni2.mp4"],futsuu:["talk-kaimei2.mp4"]};function playTalk(key){const list=TALK[key]||[];if(!list.length)return;let last="";try{last=localStorage.getItem("mykaiminTalkLast_"+key)||""}catch(e){}let pool=list.length>1?list.filter(x=>x!==last):list;const src=pool[Math.floor(Math.random()*pool.length)];try{localStorage.setItem("mykaiminTalkLast_"+key,src)}catch(e){}const w=document.getElementById("talkWrap");const v=document.getElementById("talkVideo");v.src=src;w.style.display="flex";v.currentTime=0;v.play().catch(()=>{})}function closeTalk(){const v=document.getElementById("talkVideo");v.pause();v.removeAttribute("src");v.load();document.getElementById("talkWrap").style.display="none"}document.getElementById("talkVideo").addEventListener("ended",closeTalk)</script><div class="bubbleWrap" id="bubbleWrap"><div class="bubbleBox"><img id="bubbleImg"><div class="bubble"><span id="bubbleText"></span><button onclick="closeBubble()">閉じる</button></div></div></div><script>let bubbleNext=null;function showBubble(img,text,next){document.getElementById("bubbleImg").src=img;document.getElementById("bubbleText").textContent=text;bubbleNext=next;document.getElementById("bubbleWrap").style.display="flex"}function closeBubble(){document.getElementById("bubbleWrap").style.display="none";if(bubbleNext)bubbleNext()}</script></body></html>
